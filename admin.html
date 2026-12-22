@@ -48,6 +48,8 @@
   margin-inline: calc(-1 * var(--gutter-l, 16px)) calc(-1 * var(--gutter-r, 16px)); padding: 12px var(--gutter-r, 16px) 10px var(--gutter-l, 16px);
   background: var(--top-bg); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); border-block-end: var(--hair) solid var(--line-soft); }
 .admin .topbar p { margin: 2px 0 0; font-size: 13px; }
+/* An opened family stops below the bar, so its name stays in view. */
+.admin .case { scroll-margin-block-start: calc(84px + env(safe-area-inset-top, 0px)); }
 .admin .topbar .btn { min-block-size: 40px; padding-inline: 12px; }
 .admin .topbar + .muted { display: none; }
 
@@ -100,7 +102,8 @@
 .admin .reply-part { border-block-start: 0; padding-block-start: 0; }
 .admin .tpls { flex-wrap: nowrap; overflow-x: auto; padding-block-end: 4px; scrollbar-width: none; }
 .admin .tpls .seg { flex: none; }
-.admin .tpls .seg.suggest { box-shadow: inset 0 0 0 1.5px var(--brand); color: var(--brand); font-weight: 600; }
+.admin .tpls .seg.suggest { font-weight: 600; }
+.admin .tpls .seg.suggest:not([aria-pressed="true"]) { box-shadow: inset 0 0 0 1.5px var(--brand); color: var(--brand); }
 .admin .reply { font-size: 16px; line-height: 1.45; border-radius: var(--r); }
 .admin .danger { color: var(--hot); }
 
